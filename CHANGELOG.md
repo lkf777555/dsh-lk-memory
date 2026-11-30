@@ -2,6 +2,20 @@
 
 All notable changes to `dsh-lk-memory` are documented here.
 
+## [Unreleased]
+
+### Added
+
+- `injectMode` config (`index` | `auto` | `full`, default `auto`): ordinary memories are injected in full while they fit the budget, newest first; `index` keeps the summary-only behavior, `full` ignores the budget. Exposed in the config page and `/config` API; `/injection` reports `mode` and the `omitted` file list.
+- Write protection: rewriting a required rule without any enforcement field keeps the required status and reports it in `warning` (tool and API); an explicit `enforcement: advisory` is respected as a deliberate demotion; `dsh_memory_forget` requires `force: true` to delete a required rule.
+- Index summaries fall back to the first body line (capped at 120 characters) when a memory has no `description`.
+
+### Changed
+
+- Injected layout is now protocol → required rules → index → ordinary bodies. Required rules and the index are never truncated; `injectBytes` bounds only the ordinary bodies, which are ordered newest first so the most recent survive a tight budget.
+- Protocol header rewritten: scan the index, read a relevant memory with `dsh_memory_read` before acting, self-check against required rules before answering; the confirm-first write discipline moved here from the `dsh_memory_write` description, which now only describes mechanics and asks for read-then-merge on updates.
+- Projects without memories still receive the protocol so the model knows it may propose memories; the prompt path no longer creates empty memory directories for every folder opened in DSH.
+
 ## [1.0.1] - 2026-11-24
 
 ### Fixed

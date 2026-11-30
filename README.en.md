@@ -36,7 +36,8 @@ All settings are optional:
 | `dshHome` | `~/.dsh` | DSH data directory |
 | `indexName` | `MEMORY.md` | Project memory index file |
 | `autoInject` | `true` | Inject the project memory into system prompts |
-| `injectBytes` | `6000` | Injection budget, from 500 to 60000 bytes |
+| `injectMode` | `auto` | How ordinary memories are injected: `index` (summary row only, read on demand), `auto` (full body while it fits the budget, newest first), `full` (always the full body) |
+| `injectBytes` | `6000` | Injection budget, from 500 to 60000 bytes; bounds ordinary memory bodies only — required rules and the index are always injected in full |
 | `sectionOrder` | `400` | DSH system-prompt section order |
 | `enableTools` | `true` | Register the four memory tools |
 | `enableUi` | `true` | Enable the management page and API |
