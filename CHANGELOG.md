@@ -4,6 +4,12 @@ All notable changes to `dsh-lk-memory` are documented here.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
+### Fixed
+
+- DSH 0.3.0-rc.1 compatibility: the management API no longer resolves the `connection` service to re-admit requests. The route now declares `auth: "required"` and the web server hands the handler its authenticated Peer, which the plugin checks for the `owner` principal. Fixes the「认证检查失败：cannot get property "connection.authentication" without inject」error on every management page request.
+
 ### Added
 
 - `injectMode` config (`index` | `auto` | `full`, default `auto`): ordinary memories are injected in full while they fit the budget, newest first; `index` keeps the summary-only behavior, `full` ignores the budget. Exposed in the config page and `/config` API; `/injection` reports `mode` and the `omitted` file list.
@@ -62,5 +68,6 @@ All notable changes to `dsh-lk-memory` are documented here.
 - Distributed as a local-directory plugin, installed through the DSH plugin manager (Plugins → Add plugin).
 - Added an MIT license and public package metadata.
 
+[1.1.0]: https://github.com/lkf777555/dsh-lk-memory/releases/tag/v1.1.0
 [1.0.1]: https://github.com/lkf777555/dsh-lk-memory/releases/tag/v1.0.1
 [1.0.0]: https://github.com/lkf777555/dsh-lk-memory/releases/tag/v1.0.0
